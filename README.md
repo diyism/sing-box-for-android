@@ -1,3 +1,18 @@
+android pixel手机main/personal空间的google帐号因为长期使用cloudflare warp被google标记为了china(https://policies.google.com/terms),
+导致main空间里的VPN by Google(Settings > Network & internet > VPN > VPN by Google)启动时被google公司直接拒绝(VPN by Google isn't supported in your location),
+尝试 1.杀死并清空VPN by Google应用的存储, 2.拔掉中国手机卡换美国esim, 3.使用Fake GPS(Settings > System > Developer options > Select mock location app) 都无效
+
+只好采用work空间的google帐号来运行VPN by Google(pixel里另外两个空间, private空间和clone空间 帐号没问题的话也可独立启动vPN by google),
+需要先用shelter app(或insular app)把VPN by Google应用从main空间clone到work空间,
+需要在美国esim流量下 或 内网wifi路由或电脑里搞cloudflare warp美国代理(pixel手机先指向搞好warp的路由或电脑, 链上VPN by google后再切回默认路由, 因为cloudflare warp很慢),
+然后就可以启动VPN by Google了, 启动后VPN by Google有无缝漫游特性, 切换中国4g卡或中国wifi都能保持着美国google代理连接
+
+而main空间想要借用work空间的VPN by Google网络非常麻烦,
+不是简单在work空间启动every proxy app的socks5 server再在main空间启动every proxy app的socks5 client就能搞定,
+据AI说只有
+
+========================================================
+
 # SFA
 
 Experimental Android client for sing-box, the universal proxy platform.
