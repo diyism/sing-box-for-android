@@ -8,8 +8,15 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 然后就可以启动VPN by Google了, 启动后VPN by Google有无缝漫游特性, 切换中国4g卡或中国wifi都能保持着美国google代理连接
 
 而main空间想要借用work空间的VPN by Google网络非常麻烦,
-不是简单在work空间启动every proxy app的socks5 server再在main空间启动every proxy app的socks5 client就能搞定,
-据AI说只有
+不是简单在work空间启动Every Proxy app的socks5 server再在main空间启动Every Proxy app的socks5 client就能搞定,
+因为pixel最新的android 17系统彻底隔离了main空间和work空间之间的loop设备(包括127.0.0.1和192.168.0.xxx),
+据AI说目前只有exclave app(https://github.com/ExclaveNetwork/Exclave) 及 Insular(或TestDPC) 支持了INTERACT_ACROSS_USERS 权限,
+我用的shelter而不是Insular, 尝试了shelter里的"Allow Cross-Profile Interaction"无效,
+最后只好借助android linux terminal子系统里的socat来在work空间和main空间 两者之间 转发流量,
+实测Every Proxy的性能不行, 而sing-box-for-android的性能则非常好, work空间youtube带宽14000Kbps,
+经 work space sing-box server -> android linux socat -> main space sing-box client转发三次仍能达到10000Kbps以上,甚至偶尔24000Kbps:
+
+1.work space连接上VPN by Google, 安装
 
 ========================================================
 
