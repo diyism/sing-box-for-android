@@ -23,6 +23,9 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 注意 sing-box-client.json里的10.123.182.166 要换成android linux实际ip,
 android linux里socat命令  中的192.168.0.15 要换成手机wifi实际ip
 
+用android linux子系统里socat只能转发tcp, 看youtube带宽一直上不去, 可能是因为youtube依赖http3/udp, 改为automate app里启动sing-box转发tcp+udp更简单高效:
+
+
 ========================================================
 
 # SFA
