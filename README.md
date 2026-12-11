@@ -16,9 +16,9 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 实测Every Proxy的性能不行, 而sing-box-for-android的性能则非常好, work空间youtube带宽14000Kbps,
 经 work space sing-box server -> android linux socat -> main space sing-box client转发三次仍能达到10000Kbps以上,甚至偶尔24000Kbps:
 
-    1.work space连接上VPN by Google, 安装google play上的sing-box app, 导入配置文件:https://github.com/diyism/sing-box-for-android/blob/dev/sing-box-server.bak.json
+    1.work space连接上VPN by Google, 安装google play上的sing-box app, 导入配置文件:https://github.com/diyism/sing-box-for-android/blob/dev/sing-box-server.json
     2.android linux terminal子系统运行: nohup socat -T 300 -b 262144 TCP-LISTEN:1081,bind=$(ip route | grep default | awk '{print $9}'),reuseaddr,fork,max-children=64,tcp-nodelay,sndbuf=262144,rcvbuf=262144 TCP:192.168.0.15:1080,tcp-nodelay,sndbuf=262144,rcvbuf=262144 >/dev/null 2>&1 &
-    3.main space安装sing-box app, 导入配置文件:https://github.com/diyism/sing-box-for-android/blob/dev/sing-box-client.bak.json
+    3.main space安装sing-box app, 导入配置文件:https://github.com/diyism/sing-box-for-android/blob/dev/sing-box-client.android_linux_terminal.json
 
 注意 sing-box-client.json里的10.123.182.166 要换成android linux实际ip,
 android linux里socat命令  中的192.168.0.15 要换成手机wifi实际ip
