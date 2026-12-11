@@ -1,4 +1,4 @@
-android pixel手机main/personal空间的google帐号因为长期使用cloudflare warp被google标记为了china(https://policies.google.com/terms),
+android pixel手机main/personal空间的google帐号因为长期使用cloudflare warp(出口是加拿大机房但cloudflare公司在ip whois里写的上海)被google标记为了china(https://policies.google.com/terms),
 导致main空间里的VPN by Google(Settings > Network & internet > VPN > VPN by Google)启动时被google公司直接拒绝(VPN by Google isn't supported in your location),
 尝试 1.杀死并清空VPN by Google应用的存储, 2.拔掉中国手机卡换美国esim, 3.使用Fake GPS(Settings > System > Developer options > Select mock location app) 都无效
 
