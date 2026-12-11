@@ -14,7 +14,7 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 我用的shelter而不是Insular, 尝试了shelter里的"Allow Cross-Profile Interaction"无效,
 最后只好借助android linux terminal子系统里的socat来在work空间和main空间 两者之间 转发流量,
 实测Every Proxy的性能不行, 而sing-box-for-android的性能则非常好, work空间youtube带宽14000Kbps,
-经 work space sing-box server -> android linux socat -> main space sing-box client转发三次仍能达到10000Kbps以上,甚至偶尔24000Kbps:
+经 work space sing-box server -> android linux socat -> main space sing-box client转发三次仍能达到10000Kbps:
 
     1.work space连接上VPN by Google, 安装google play上的sing-box app, 导入配置文件:https://github.com/diyism/sing-box-for-android/blob/dev/sing-box-server.json
     2.android linux terminal子系统运行: nohup socat -T 300 -b 262144 TCP-LISTEN:1081,bind=$(ip route | grep default | awk '{print $9}'),reuseaddr,fork,max-children=64,tcp-nodelay,sndbuf=262144,rcvbuf=262144 TCP:192.168.0.15:1080,tcp-nodelay,sndbuf=262144,rcvbuf=262144 >/dev/null 2>&1 &
@@ -23,7 +23,7 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 注意 sing-box-client.json里的10.123.182.166 要换成android linux实际ip,
 android linux里socat命令  中的192.168.0.15 要换成手机wifi实际ip
 
-用android linux子系统里socat只能转发tcp, 看youtube带宽一直上不去, 可能是因为youtube依赖http3/udp, 改为automate app里建一个flow来启动sing-box转发tcp+udp更简单高效(需要shizuku rish才能连接work空间的socks5 server端口):
+用android linux子系统里socat只能转发tcp, 看youtube带宽一直上不去, 可能是因为youtube依赖http3/udp, 要达到work空间youtube一样的带宽(14000Kbps到25000Kbps), 改为automate app里建一个flow来启动sing-box转发tcp+udp更简单高效(需要shizuku rish才能连接work空间的socks5 server端口):
 https://github.com/diyism/sing-box-for-android/tree/dev/sing-box-relay.automate
 
 
