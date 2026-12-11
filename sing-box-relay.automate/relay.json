@@ -1,1 +1,1 @@
-
+{"dns":{"final":"cf","servers":[{"detour":"proxy-out","server":"1.1.1.1","tag":"cf","type":"https"}],"strategy":"ipv4_only"},"inbounds":[{"listen":"127.0.0.1","listen_port":1082,"tag":"socks-in","type":"socks"}],"log":{"level":"info"},"outbounds":[{"server":"192.168.2.15","server_port":1080,"tag":"proxy-out","type":"socks","udp_over_tcp":true,"version":"5"},{"tag":"direct","type":"direct"}],"route":{"final":"proxy-out"}}
