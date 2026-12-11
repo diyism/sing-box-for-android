@@ -23,7 +23,7 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 注意 sing-box-client.json里的10.123.182.166 要换成android linux实际ip,
 android linux里socat命令  中的192.168.0.15 要换成手机wifi实际ip
 
-用android linux子系统里socat只能转发tcp, 看youtube带宽一直上不去, 可能是因为youtube依赖http3/udp, 要达到work空间youtube一样的带宽(14000Kbps到25000Kbps), 改为automate app里建一个flow来启动sing-box转发tcp+udp更简单高效(需要shizuku rish才能连接work空间的socks5 server端口):
+用android linux子系统里socat只能转发tcp, 看youtube带宽一直上不去, 可能是因为youtube依赖http3/udp, 要达到work空间youtube一样的带宽(14000Kbps到25000Kbps), 改为automate app里建一个flow来启动第3个sing-box转发tcp+udp更简单高效(需要shizuku rish才能连接work空间的socks5 server端口):
 https://github.com/diyism/sing-box-for-android/tree/dev/sing-box-relay.automate
 
 
