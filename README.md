@@ -2,7 +2,7 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 导致main空间里的VPN by Google(Settings > Network & internet > VPN > VPN by Google)启动时被google公司直接拒绝(VPN by Google isn't supported in your location),
 尝试 1.杀死并清空VPN by Google应用的存储, 2.拔掉中国手机卡换美国esim, 3.使用Fake GPS(Settings > System > Developer options > Select mock location app) 都无效
 
-只好采用work空间的google帐号来运行VPN by Google(pixel里另外两个空间, private空间和clone空间 帐号没问题的话也可独立启动vPN by google),
+只好采用work空间的google帐号来运行VPN by Google(pixel里另外两个空间, private空间和clone空间 帐号没问题的话也可独立启动VPN by google),
 需要先用shelter app(或insular app)把VPN by Google应用从main空间clone到work空间,
 需要在美国esim流量下 或 内网wifi路由或电脑里搞cloudflare warp美国代理(pixel手机先指向搞好warp的路由或电脑, 链上VPN by google后再切回默认路由, 因为cloudflare warp很慢),
 然后就可以启动VPN by Google了, 启动后VPN by Google有无缝漫游特性, 切换中国4g卡或中国wifi都能保持着美国google代理连接
@@ -16,7 +16,9 @@ android pixel手机main/personal空间的google帐号因为长期使用cloudflar
 实测Every Proxy的性能不行, 而sing-box-for-android的性能则非常好, work空间youtube带宽14000Kbps,
 经 work space sing-box server -> android linux socat -> main space sing-box client转发三次仍能达到10000Kbps以上,甚至偶尔24000Kbps:
 
-1.work space连接上VPN by Google, 安装
+1.work space连接上VPN by Google, 安装google play上的sing-box app, 导入配置文件 
+2.android linux terminal子系统运行:
+3.main space安装sing-box app, 导入配置文件:
 
 ========================================================
 
