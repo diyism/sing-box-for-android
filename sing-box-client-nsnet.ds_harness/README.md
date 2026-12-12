@@ -18,3 +18,7 @@ DeepSeek Harness sidebar 浏览器经 sing-box rootless network namespace TUN �
 - netns 里 127.0.0.1 是 DSH 自己的 lo, 连主机 localhost 服务连不到, 用主机 LAN IP (如 192.168.2.103)。
 - 不要用 graftcp 启动 DSH 再测 netns: graftcp ptrace 拦截子进程, 公网 connect 被重定向到死 relay 端口即时 refused, 会误判 netns 坏了。
 - 主机 sing-box 1.15.0-alpha.17 (/usr/bin/sing-box); stack 选项 1.15 已 deprecated。
+
+## 测试:
+
+- 在deepseek harness的侧边栏浏览器里访问 https://cloudflare-quic.com/cdn-cgi/trace  能看到http=http/3 就说明sing-box代理链路抱住了udp通道, youbute的带宽能保持在10000Kbps上下
