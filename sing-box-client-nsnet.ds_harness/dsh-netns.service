@@ -1,0 +1,11 @@
+[Unit]
+Description=sing-box TUN network namespace for DeepSeek Harness
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/sing-box run -c /home/malcolm/.config/dsh-netns/sing-box.json
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

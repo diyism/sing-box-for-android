@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=DeepSeek Harness
+Exec=/home/malcolm/.local/bin/dsh-netns-launch %U
+#Exec="/opt/DeepSeek Harness/deepseek-harness" %U
+Terminal=false
+Type=Application
+Icon=deepseek-harness
+StartupWMClass=DeepSeek Harness
+Comment=Electron desktop shell for a bundled dsh runtime and external plugins
+MimeType=x-scheme-handler/dsh;
+Categories=Development;

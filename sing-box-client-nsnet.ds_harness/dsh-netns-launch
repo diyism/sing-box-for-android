@@ -1,0 +1,11 @@
+#!/bin/sh
+systemctl --user start dsh-netns.service
+for i in $(seq 1 50); do
+  pid=$(cat /home/malcolm/.local/state/dsh-netns/holder.pid 2>/dev/null)
+  if [ -n "$pid" ] && [ -d /proc/$pid ]; then
+    exec nsenter -U --preserve-credentials -n -t "$pid" /opt/DeepSeek\ Harness/deepseek-harness "$@"
+  fi
+  sleep 0.2
+done
+echo dsh-netns holder not ready >&2
+exit 1

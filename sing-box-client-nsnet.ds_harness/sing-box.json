@@ -1,0 +1,85 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "cf",
+        "server": "1.1.1.1",
+        "detour": "proxy-out"
+      }
+    ],
+    "final": "cf",
+    "strategy": "ipv4_only"
+  },
+  "network_namespaces": [
+    {
+      "type": "unshare",
+      "tag": "dsh-net",
+      "pid_file": "/home/malcolm/.local/state/dsh-netns/holder.pid"
+    }
+  ],
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "netns": "dsh-net",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "mtu": 1500,
+      "auto_route": true,
+      "auto_redirect": false,
+      "strict_route": false,
+      "stack": "system"
+    },
+    {
+      "type": "direct",
+      "tag": "dns-in",
+      "netns": "dsh-net",
+      "listen": "127.0.0.1",
+      "listen_port": 53
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "socks",
+      "tag": "proxy-out",
+      "server": "192.168.2.15",
+      "server_port": 1080,
+      "version": "5",
+      "udp_over_tcp": {
+        "enabled": true,
+        "version": 2
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "inbound": "dns-in",
+        "action": "hijack-dns"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      }
+    ],
+    "final": "proxy-out",
+    "auto_detect_interface": true
+  }
+}
