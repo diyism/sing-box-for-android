@@ -40,8 +40,12 @@
   "route": {
     "rules": [
       {
-        "protocol": "dns",
+        "port": 53,
         "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
       }
     ],
     "final": "proxy-out"
